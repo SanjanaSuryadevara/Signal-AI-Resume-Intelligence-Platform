@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* dark theme (default) — values are "R G B" triplets for rgb(var(...) / alpha) */
+  --color-ink: 16 21 28;
+  --color-inkLight: 23 30 40;
+  --color-paper: 246 244 238;
+  --color-steel: 138 147 166;
+  --color-line: 35 43 55;
+}
+
+.light {
+  --color-ink: 246 244 238;
+  --color-inkLight: 255 255 255;
+  --color-paper: 20 24 30;
+  --color-steel: 100 106 122;
+  --color-line: 224 220 210;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-paper font-body antialiased transition-colors duration-200;
+    background-image:
+      linear-gradient(180deg, rgba(255,176,32,0.04), transparent 320px),
+      radial-gradient(circle at 15% 0%, rgba(53,199,168,0.06), transparent 45%);
+  }
+  ::selection {
+    background: #FFB020;
+    color: #10151C;
+  }
+  :focus-visible {
+    outline: 2px solid #FFB020;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .label-eyebrow {
+    @apply font-mono text-[11px] tracking-[0.2em] uppercase text-steel;
+  }
+  .card {
+    @apply bg-inkLight border border-line rounded-2xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber text-ink font-display font-semibold px-6 py-3 text-sm hover:bg-[#ffc04d] transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line text-paper font-display font-medium px-6 py-3 text-sm hover:border-amber hover:text-amber transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scan, .animate-blink {
+      animation: none !important;
+    }
+  }
+}
